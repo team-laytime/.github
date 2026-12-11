@@ -28,21 +28,27 @@
 
 ## 저장소
 
-| 저장소 | 역할과 주요 기술 |
-| --- | --- |
-| [**D-MIN-server**](https://github.com/team-laytime/D-MIN-server) | 인증과 역할별 권한, 계산 실행 관리, 의사결정 기록, 청구와 계약 정산을 맡는 백엔드 API 서버입니다.<br>`Java 25` `Spring Boot 4` `Spring Modulith` `PostgreSQL 17 (pgvector)` `Redis 8` |
-| [**D-MIN-front**](https://github.com/team-laytime/D-MIN-front) | 접안 계획, 확정 일정, 계약 문서, 체선료 청구, 계정 관리를 역할별로 보여 주는 웹 화면입니다.<br>`React 19` `Vite` `Bun` `Blueprint` |
-| [**D-MIN-optimization**](https://github.com/team-laytime/D-MIN-optimization) | 접안 최적화 엔진(`berth_sim`), 하역 속도 전처리(`berth_prep`), 계획 리스크 평가(`berth_risk`)를 HTTP 서비스로 제공합니다.<br>`Python` `OR-Tools CP-SAT` `FastAPI` `Rust (PyO3)` |
-| [**D-MIN-agent**](https://github.com/team-laytime/D-MIN-agent) | 후보 B의 전략 선택, 후보 추천, 리스크 요약, 유사 사례 임베딩과 함께 청구 브리핑, 회신 메일 초안, 협상 준비, 지급 결정 메모를 맡는 AI 에이전트입니다.<br>`Python` `OpenAI Agents SDK` `FastAPI` |
-| [**D-MIN-claim**](https://github.com/team-laytime/D-MIN-claim) | 체선료 청구서와 SOF를 추출하고, laytime과 체선료를 다시 계산해 쟁점을 대조하는 분석 엔진과 API입니다.<br>`Python` `FastAPI` `OCR` `LLM` |
-| [**D-MIN-contract**](https://github.com/team-laytime/D-MIN-contract) | 용선 계약서(C/P), Recap, 매매 확인서에서 계약 조건을 근거와 함께 추출하고 대조하는 분석 엔진과 API입니다.<br>`Python` `FastAPI` `OCR` `LLM` |
-| [**D-MIN-dataset**](https://github.com/team-laytime/D-MIN-dataset) | 울산항 공공데이터를 수집하고 합성해 최적화용 1년 데이터 묶음을 만드는 오프라인 파이프라인입니다.<br>`Python` `pandas` `OR-Tools` |
-| [**D-MIN-infra**](https://github.com/team-laytime/D-MIN-infra) | EKS 배포 매니페스트, 배포 워크플로, 모니터링, 로컬 통합 실행 환경을 관리합니다.<br>`Kubernetes` `GitHub Actions` `Prometheus` `Grafana` |
+- [**D-MIN-server**](https://github.com/team-laytime/D-MIN-server): 인증과 역할별 권한, 계산 실행 관리, 의사결정 기록, 청구와 계약 정산을 맡는 백엔드 API 서버입니다.  
+  `Java 25` `Spring Boot 4` `Spring Modulith` `PostgreSQL 17 (pgvector)` `Redis 8`
+- [**D-MIN-front**](https://github.com/team-laytime/D-MIN-front): 접안 계획, 확정 일정, 계약 문서, 체선료 청구, 계정 관리를 역할별로 보여 주는 웹 화면입니다.  
+  `React 19` `Vite` `Bun` `Blueprint`
+- [**D-MIN-optimization**](https://github.com/team-laytime/D-MIN-optimization): 접안 최적화 엔진(`berth_sim`), 하역 속도 전처리(`berth_prep`), 계획 리스크 평가(`berth_risk`)를 HTTP 서비스로 제공합니다.  
+  `Python` `OR-Tools CP-SAT` `FastAPI` `Rust (PyO3)`
+- [**D-MIN-agent**](https://github.com/team-laytime/D-MIN-agent): 후보 B의 전략 선택, 후보 추천, 리스크 요약, 유사 사례 임베딩과 함께 청구 브리핑, 회신 메일 초안, 협상 준비, 지급 결정 메모를 맡는 AI 에이전트입니다.  
+  `Python` `OpenAI Agents SDK` `FastAPI`
+- [**D-MIN-claim**](https://github.com/team-laytime/D-MIN-claim): 체선료 청구서와 SOF를 추출하고, laytime과 체선료를 다시 계산해 쟁점을 대조하는 분석 엔진과 API입니다.  
+  `Python` `FastAPI` `OCR` `LLM`
+- [**D-MIN-contract**](https://github.com/team-laytime/D-MIN-contract): 용선 계약서(C/P), Recap, 매매 확인서에서 계약 조건을 근거와 함께 추출하고 대조하는 분석 엔진과 API입니다.  
+  `Python` `FastAPI` `OCR` `LLM`
+- [**D-MIN-dataset**](https://github.com/team-laytime/D-MIN-dataset): 울산항 공공데이터를 수집하고 합성해 최적화용 1년 데이터 묶음을 만드는 오프라인 파이프라인입니다.  
+  `Python` `pandas` `OR-Tools`
+- [**D-MIN-infra**](https://github.com/team-laytime/D-MIN-infra): EKS 배포 매니페스트, 배포 워크플로, 모니터링, 로컬 통합 실행 환경을 관리합니다.  
+  `Kubernetes` `GitHub Actions` `Prometheus` `Grafana`
 
 ## 구성
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["사용자"] --> FE["D-MIN-front"]
     FE -->|"/api"| SV["D-MIN-server"]
     SV --> DB[("PostgreSQL, Redis")]
