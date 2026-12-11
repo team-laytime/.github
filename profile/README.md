@@ -66,7 +66,3 @@ flowchart TB
 
 - 전체 서비스를 내 PC에서 띄우려면 [D-MIN-infra의 로컬 통합 환경 안내](https://github.com/team-laytime/D-MIN-infra/tree/main/local)를 따릅니다.
 - 서버의 설치, 실행, 운영 방법은 [D-MIN-server README의 「운영 인수인계 가이드」](https://github.com/team-laytime/D-MIN-server#운영-인수인계-가이드-설치와-실행)에 있습니다.
-
-## 팀원
-
-[@HuitaePark](https://github.com/HuitaePark), [@Junyeop-Shin](https://github.com/Junyeop-Shin), [@kochangin-ai](https://github.com/kochangin-ai), [@minkyu-k530](https://github.com/minkyu-k530), [@1000Pro-1997](https://github.com/1000Pro-1997), [@largeredjade](https://github.com/largeredjade), [@JungMK0720](https://github.com/JungMK0720), [@yeonsukim-skax](https://github.com/yeonsukim-skax)
